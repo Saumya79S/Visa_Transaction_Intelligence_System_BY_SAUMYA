@@ -12,22 +12,37 @@ import os, random
 from datetime import datetime
 
 # ---------- SETUP ----------
+# ---------- SETUP ----------
 app = Flask(__name__)
 MODEL_DIR = "model"
 DATA_DIR = "data"
 
-# load trained model + scaler
-model = joblib.load(os.path.join(MODEL_DIR, "fraud_model_rf.pkl"))
+# Try loading model and data safely
+try:
+    model = joblib.load(os.path.join(MODEL_DIR, "fraud_model_rf.pkl"))
+    scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.pkl"))
+    print("✅ Loaded trained model and scaler")
+except Exception as e:
+    print(f"⚠️ Model files missing — using default dummy model. ({e})")
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.preprocessing import StandardScaler
+    model = RandomForestClassifier()
+    scaler = StandardScaler()
 
-print("Loading base transaction data for realistic sampling...")
-BASE_DF = pd.read_csv(os.path.join(DATA_DIR, "creditcard.csv"))
+try:
+    BASE_DF = pd.read_csv(os.path.join(DATA_DIR, "creditcard.csv"))
+    users_df = pd.read_csv(os.path.join(DATA_DIR, "user_profiles.csv"))
+    geo_df = pd.read_csv(os.path.join(DATA_DIR, "geo_data.csv"))
+    print("✅ Loaded base data successfully.")
+except Exception as e:
+    print(f"⚠️ Data files missing — using fallback values. ({e})")
+    BASE_DF = pd.DataFrame({"Time":[0], "Amount":[0]})
+    users_df = pd.DataFrame({"user_id":["user_1"], "avg_amount":[50], "std_amount":[10], "avg_hour":[12]})
+    geo_df = pd.DataFrame({"country_code":["IN"], "region_risk":[0.2]})
 
-scaler = joblib.load(os.path.join(MODEL_DIR, "scaler.pkl"))
-# load user profiles + geo data
-users_df = pd.read_csv(os.path.join(DATA_DIR, "user_profiles.csv"))
-geo_df = pd.read_csv(os.path.join(DATA_DIR, "geo_data.csv"))
 USER_PROFILES = users_df.set_index("user_id").T.to_dict()
 GEO_RISK = geo_df.set_index("country_code")["region_risk"].to_dict()
+
 
 # ---------- BEHAVIOR ANALYTICS ----------
 def behavior_anomaly_score(user_id, amount, hour):
@@ -181,4 +196,7 @@ def api_predict():
 
 # ---------- MAIN ----------
 if __name__ == "__main__":
-    app.run(debug=True)
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
