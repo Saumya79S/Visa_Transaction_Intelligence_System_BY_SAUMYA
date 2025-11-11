@@ -1,0 +1,64 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+
+<head>
+  <title>VTIS - Visa Transaction Intelligence (Demo)</title>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f7f7f9;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px;
+    }
+
+    .btn {
+      background: #0066cc;
+      color: #fff;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Visa Transaction Intelligence Engine 💳</h2>
+<p><small>Real-time risk scoring powered by AI, Behavioral, and Geo analytics.</small></p>
+
+    <form action="/predict" method="post">
+      <label>User ID</label>
+      <input name="user_id" value="user_1" />
+      <label>Country (2-letter)</label>
+      <input name="country" value="IN" />
+      <label>Amount</label>
+      <input name="amount" value="45" />
+      <label>Transaction Hour (0–23)</label>
+<input name="hour" value="14" />
+      <label>Time (seconds)</label>
+      <input name="time" value="100000" />
+      <p><small>Optional: paste V1..V28 values if you trained with them. Otherwise leave blank.</small></p>
+      <button class="btn" type="submit">Check Risk</button>
+    </form>
+  </div>
+</body>
+
+</html>

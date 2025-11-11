@@ -1,0 +1,44 @@
+<!-- templates/result.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Result - VTIS</title>
+  <style>
+    body{font-family:Arial, sans-serif; margin:40px; background:#f7f7f9;}
+    .card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.08);max-width:700px;margin:auto;}
+    .pill{display:inline-block;padding:8px 10px;border-radius:20px;margin-right:8px;}
+    .danger{background:#ffdede;color:#900;}
+    .warn{background:#fff2cc;color:#6a4f00;}
+    .safe{background:#e6ffed;color:#0a7a3a;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Transaction Risk Result</h2>
+    <p><strong>User:</strong> {{ user_id }} &nbsp; <strong>Country:</strong> {{ country }}</p>
+    <p>
+      {% if result.final_risk > 0.8 %}
+        <span class="pill danger">🚨 {{ result.verdict }} ({{ result.final_risk }})</span>
+      {% elif result.final_risk > 0.5 %}
+        <span class="pill warn">⚠️ {{ result.verdict }} ({{ result.final_risk }})</span>
+      {% else %}
+        <span class="pill safe">✅ {{ result.verdict }} ({{ result.final_risk }})</span>
+      {% endif %}
+    </p>
+    <br>
+    <small class="text-muted">Visa Transaction Intelligence System v2.1 | Real-time Risk Engine</small>
+    <br>
+
+    <h4>Scores</h4>
+    <ul>
+      <li>Model Score: {{ result.model_score }}</li>
+      <li>Behavior Anomaly Score: {{ result.behavior_score }}</li>
+      <li>Geo Risk Score: {{ result.geo_score }}</li>
+    </ul>
+    <h4>Decision Time: {{ now }}</h4>
+
+    <a href="/">← Back</a>
+  </div>
+</body>
+</html>
