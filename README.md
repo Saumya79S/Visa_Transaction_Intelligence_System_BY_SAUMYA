@@ -1,4 +1,4 @@
-# Visa Transaction Intelligence System (VTIS)
+# Transaction Intelligence System (VTIS)
 
 ### 🔍 Overview
 An AI-powered fraud detection system inspired by Visa’s real-time transaction authorization engine.  
